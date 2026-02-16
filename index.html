@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Interactif - Apprentissage du DOM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌳 DOM Interactif</h1>
+            <p class="subtitle">Découvrez le Document Object Model de manière interactive</p>
+        </header>
+
+        <!-- Section 1 : Qu'est-ce que le DOM ? -->
+        <section class="section" id="section-intro">
+            <h2>📚 1. Qu'est-ce que le DOM ?</h2>
+            <div class="explanation">
+                <p>Le <strong>DOM (Document Object Model)</strong> est une représentation en arbre de votre page HTML.</p>
+                <p>Chaque élément HTML devient un <strong>nœud</strong> que JavaScript peut manipuler.</p>
+            </div>
+            <div class="demo-box">
+                <div class="dom-tree">
+                    <div class="tree-node root">document (racine)</div>
+                    <div class="tree-node">└── html</div>
+                    <div class="tree-node">    ├── head</div>
+                    <div class="tree-node">    │   ├── title</div>
+                    <div class="tree-node">    │   └── meta</div>
+                    <div class="tree-node">    └── body</div>
+                    <div class="tree-node">        ├── header</div>
+                    <div class="tree-node">        ├── section</div>
+                    <div class="tree-node">        └── script</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 : Sélectionner des éléments -->
+        <section class="section" id="section-selection">
+            <h2>🎯 2. Sélectionner des éléments</h2>
+            <div class="explanation">
+                <p>Pour manipuler le DOM, il faut d'abord <strong>sélectionner</strong> les éléments.</p>
+            </div>
+            
+            <div class="demo-box">
+                <h3>Exemples de sélection</h3>
+                <div class="code-examples">
+                    <div class="code-block">
+                        <code>document.getElementById('monId')</code>
+                        <button onclick="selectById()">Tester</button>
+                    </div>
+                    <div class="code-block">
+                        <code>document.querySelector('.ma-classe')</code>
+                        <button onclick="selectByClass()">Tester</button>
+                    </div>
+                    <div class="code-block">
+                        <code>document.querySelectorAll('p')</code>
+                        <button onclick="selectAll()">Tester</button>
+                    </div>
+                </div>
+                
+                <div id="demo-element" class="demo-element">
+                    <p class="demo-paragraph">Paragraphe 1</p>
+                    <p class="demo-paragraph">Paragraphe 2</p>
+                    <p class="demo-paragraph">Paragraphe 3</p>
+                </div>
+                
+                <div id="selection-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- Section 3 : Modifier le contenu -->
+        <section class="section" id="section-modify">
+            <h2>✏️ 3. Modifier le contenu</h2>
+            <div class="explanation">
+                <p>Une fois un élément sélectionné, vous pouvez modifier son <strong>contenu</strong> et ses <strong>propriétés</strong>.</p>
+            </div>
+            
+            <div class="demo-box">
+                <h3>Modifier le texte</h3>
+                <div id="modify-demo" class="demo-element">
+                    <p id="text-target">Ce texte va changer !</p>
+                </div>
+                <div class="controls">
+                    <input type="text" id="new-text" placeholder="Nouveau texte..." value="Nouveau texte modifié !">
+                    <button onclick="modifyText()">Modifier avec textContent</button>
+                    <button onclick="modifyHTML()">Modifier avec innerHTML</button>
+                </div>
+                
+                <div class="info-box">
+                    <strong>Différence :</strong>
+                    <ul>
+                        <li><code>textContent</code> : Modifie uniquement le texte (sécurisé)</li>
+                        <li><code>innerHTML</code> : Modifie le HTML (peut inclure des balises)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4 : Modifier les styles -->
+        <section class="section" id="section-styles">
+            <h2>🎨 4. Modifier les styles</h2>
+            <div class="explanation">
+                <p>Vous pouvez modifier les <strong>styles CSS</strong> d'un élément via JavaScript.</p>
+            </div>
+            
+            <div class="demo-box">
+                <h3>Changer les styles</h3>
+                <div id="style-demo" class="demo-element">
+                    <p id="style-target">Je change de couleur et de taille !</p>
+                </div>
+                <div class="controls">
+                    <input type="color" id="color-picker" value="#4CAF50">
+                    <input type="range" id="font-size" min="12" max="48" value="16">
+                    <button onclick="applyStyles()">Appliquer les styles</button>
+                    <button onclick="resetStyles()">Réinitialiser</button>
+                </div>
+                <div class="code-preview" id="style-code"></div>
+            </div>
+        </section>
+
+        <!-- Section 5 : Ajouter/Supprimer des éléments -->
+        <section class="section" id="section-create">
+            <h2>➕ 5. Créer et supprimer des éléments</h2>
+            <div class="explanation">
+                <p>Vous pouvez <strong>créer</strong> de nouveaux éléments et les <strong>ajouter</strong> au DOM.</p>
+            </div>
+            
+            <div class="demo-box">
+                <h3>Liste dynamique</h3>
+                <div id="list-container" class="demo-element">
+                    <ul id="dynamic-list">
+                        <li>Élément existant 1</li>
+                        <li>Élément existant 2</li>
+                    </ul>
+                </div>
+                <div class="controls">
+                    <input type="text" id="new-item" placeholder="Nouvel élément...">
+                    <button onclick="addListItem()">Ajouter un élément</button>
+                    <button onclick="removeLastItem()">Supprimer le dernier</button>
+                    <button onclick="clearList()">Vider la liste</button>
+                </div>
+                <div class="code-preview" id="create-code"></div>
+            </div>
+        </section>
+
+        <!-- Section 6 : Événements -->
+        <section class="section" id="section-events">
+            <h2>🖱️ 6. Gérer les événements</h2>
+            <div class="explanation">
+                <p>Les <strong>événements</strong> permettent de réagir aux actions de l'utilisateur (clic, survol, saisie...).</p>
+            </div>
+            
+            <div class="demo-box">
+                <h3>Événements interactifs</h3>
+                <div id="event-demo" class="demo-element">
+                    <button id="click-btn" class="event-button">Cliquez-moi !</button>
+                    <div id="hover-area" class="hover-area">Survolez-moi !</div>
+                    <input type="text" id="input-event" placeholder="Tapez quelque chose...">
+                </div>
+                <div id="event-log" class="event-log">
+                    <strong>Journal des événements :</strong>
+                    <div id="event-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7 : Manipulation des classes -->
+        <section class="section" id="section-classes">
+            <h2>🏷️ 7. Manipuler les classes CSS</h2>
+            <div class="explanation">
+                <p>Vous pouvez <strong>ajouter</strong>, <strong>retirer</strong> ou <strong>basculer</strong> des classes CSS.</p>
+            </div>
+            
+            <div class="demo-box">
+                <h3>Toggle des classes</h3>
+                <div id="class-demo" class="demo-element">
+                    <div id="class-target" class="box">Cliquez pour changer mon apparence</div>
+                </div>
+                <div class="controls">
+                    <button onclick="toggleClass()">Basculer la classe 'active'</button>
+                    <button onclick="addClass()">Ajouter 'highlight'</button>
+                    <button onclick="removeClass()">Retirer 'highlight'</button>
+                    <button onclick="resetClasses()">Réinitialiser</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8 : Manipulation des formulaires -->
+        <section class="section" id="section-forms">
+            <h2>📝 8. Manipuler les formulaires</h2>
+            <div class="explanation">
+                <p>Les <strong>formulaires</strong> sont essentiels pour récupérer des données utilisateur. Apprenez à les manipuler avec JavaScript.</p>
+            </div>
+            
+            <div class="demo-box">
+                <h3>Formulaire d'exemple</h3>
+                <form id="demo-form" class="demo-form">
+                    <div class="form-group">
+                        <label for="form-name">Nom :</label>
+                        <input type="text" id="form-name" name="name" placeholder="Votre nom" required>
+                        <span class="error-message" id="name-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="form-email">Email :</label>
+                        <input type="email" id="form-email" name="email" placeholder="votre@email.com" required>
+                        <span class="error-message" id="email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="form-age">Âge :</label>
+                        <input type="number" id="form-age" name="age" min="1" max="120" placeholder="Votre âge">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="form-country">Pays :</label>
+                        <select id="form-country" name="country">
+                            <option value="">-- Choisissez un pays --</option>
+                            <option value="fr">France</option>
+                            <option value="be">Belgique</option>
+                            <option value="ch">Suisse</option>
+                            <option value="ca">Canada</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Langues préférées :</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="languages" value="javascript"> JavaScript</label>
+                            <label><input type="checkbox" name="languages" value="python"> Python</label>
+                            <label><input type="checkbox" name="languages" value="java"> Java</label>
+                            <label><input type="checkbox" name="languages" value="php"> PHP</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Niveau d'expérience :</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="level" value="beginner"> Débutant</label>
+                            <label><input type="radio" name="level" value="intermediate"> Intermédiaire</label>
+                            <label><input type="radio" name="level" value="advanced"> Avancé</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="form-bio">Biographie :</label>
+                        <textarea id="form-bio" name="bio" rows="4" placeholder="Parlez-nous de vous..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit">Soumettre</button>
+                        <button type="button" onclick="resetForm()">Réinitialiser</button>
+                        <button type="button" onclick="fillForm()">Pré-remplir</button>
+                        <button type="button" onclick="getFormData()">Afficher les données</button>
+                    </div>
+                </form>
+                
+                <div id="form-result" class="form-result"></div>
+                <div class="code-preview" id="form-code"></div>
+            </div>
+        </section>
+
+        <!-- Section 9 : Exercice pratique -->
+        <section class="section" id="section-exercise">
+            <h2>💪 9. Exercice pratique</h2>
+            <div class="explanation">
+                <p>Créez votre propre carte de profil en utilisant toutes les techniques apprises !</p>
+            </div>
+            
+            <div class="demo-box">
+                <h3>Générateur de carte</h3>
+                <form id="card-form" class="card-form">
+                    <input type="text" id="card-name" placeholder="Nom" required>
+                    <input type="text" id="card-role" placeholder="Rôle" required>
+                    <input type="color" id="card-color" value="#4CAF50">
+                    <button type="submit">Créer la carte</button>
+                </form>
+                <div id="cards-output" class="cards-container"></div>
+            </div>
+        </section>
+
+        <!-- Section 10 : Résumé -->
+        <section class="section" id="section-summary">
+            <h2>📝 10. Résumé des concepts</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Sélection</h3>
+                    <ul>
+                        <li><code>getElementById()</code></li>
+                        <li><code>querySelector()</code></li>
+                        <li><code>querySelectorAll()</code></li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h3>Modification</h3>
+                    <ul>
+                        <li><code>textContent</code></li>
+                        <li><code>innerHTML</code></li>
+                        <li><code>style.property</code></li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h3>Création</h3>
+                    <ul>
+                        <li><code>createElement()</code></li>
+                        <li><code>appendChild()</code></li>
+                        <li><code>remove()</code></li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h3>Événements</h3>
+                    <ul>
+                        <li><code>addEventListener()</code></li>
+                        <li><code>click</code>, <code>mouseover</code></li>
+                        <li><code>input</code>, <code>submit</code></li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h3>Classes</h3>
+                    <ul>
+                        <li><code>classList.add()</code></li>
+                        <li><code>classList.remove()</code></li>
+                        <li><code>classList.toggle()</code></li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h3>Attributs</h3>
+                    <ul>
+                        <li><code>getAttribute()</code></li>
+                        <li><code>setAttribute()</code></li>
+                        <li><code>dataset</code></li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h3>Formulaires</h3>
+                    <ul>
+                        <li><code>form.elements</code></li>
+                        <li><code>value</code></li>
+                        <li><code>checked</code></li>
+                        <li><code>FormData</code></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Projet pédagogique DOM Interactif - DWWM</p>
+        <p>Créé pour l'apprentissage du Document Object Model</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
